@@ -190,18 +190,6 @@
       "priority": "",
       "status": "Done",
       "notes": ""
-    },
-    {
-      "id": "mwdpgtz2",
-      "article": "TEST YA DALIA",
-      "lob": "ctab-msvm85fr",
-      "member": "Dalia",
-      "journey": "General",
-      "ar": 1,
-      "en": 1,
-      "deadline": "2026-11-15",
-      "priority": "",
-      "status": "Done"
     }
   ],
   "customTabs": [
@@ -1397,7 +1385,7 @@
       "hash": "26ba4610cc3f78fbae6164be5035c7a1abf7da915cbde26f6cff8a261b5dd2fa"
     }
   ],
-  "lastUpdated": "2026-11-12T15:34:08.015Z",
+  "lastUpdated": "2026-12-28T09:23:16.969Z",
   "customMGSections": [],
   "shareToken": "85tmj1wf",
   "history": {
