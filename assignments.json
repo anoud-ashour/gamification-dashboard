@@ -97,6 +97,96 @@
   },
   "extra": [
     {
+      "id": "tkt8d1",
+      "article": "Quality issues",
+      "lob": "ctab-tkt8d",
+      "member": "",
+      "journey": "TKT",
+      "ar": 1,
+      "en": 1,
+      "arOnly": true,
+      "startDate": "",
+      "deadline": "",
+      "priority": "",
+      "status": "Done",
+      "notes": ""
+    },
+    {
+      "id": "tkt8d2",
+      "article": "Wrong Order/Rider Mixed Orders",
+      "lob": "ctab-tkt8d",
+      "member": "",
+      "journey": "TKT",
+      "ar": 1,
+      "en": 1,
+      "arOnly": true,
+      "startDate": "",
+      "deadline": "",
+      "priority": "",
+      "status": "Done",
+      "notes": ""
+    },
+    {
+      "id": "tkt8d3",
+      "article": "Fraud",
+      "lob": "ctab-tkt8d",
+      "member": "",
+      "journey": "TKT",
+      "ar": 1,
+      "en": 1,
+      "arOnly": true,
+      "startDate": "",
+      "deadline": "",
+      "priority": "",
+      "status": "Done",
+      "notes": ""
+    },
+    {
+      "id": "tkt8d4",
+      "article": "Cancellation Policy",
+      "lob": "ctab-tkt8d",
+      "member": "",
+      "journey": "TKT",
+      "ar": 1,
+      "en": 1,
+      "arOnly": true,
+      "startDate": "",
+      "deadline": "",
+      "priority": "",
+      "status": "Done",
+      "notes": ""
+    },
+    {
+      "id": "tkt8d5",
+      "article": "Compensation Game",
+      "lob": "ctab-tkt8d",
+      "member": "",
+      "journey": "TKT",
+      "ar": 1,
+      "en": 1,
+      "arOnly": true,
+      "startDate": "",
+      "deadline": "",
+      "priority": "",
+      "status": "Done",
+      "notes": ""
+    },
+    {
+      "id": "tkt8d6",
+      "article": "Contact Driver",
+      "lob": "ctab-tkt8d",
+      "member": "",
+      "journey": "TKT",
+      "ar": 1,
+      "en": 1,
+      "arOnly": true,
+      "startDate": "",
+      "deadline": "",
+      "priority": "",
+      "status": "Done",
+      "notes": ""
+    },
+    {
       "id": "unigame1",
       "article": "Not Willing To Do The Order",
       "lob": "uni",
@@ -328,6 +418,12 @@
     }
   ],
   "customTabs": [
+    {
+      "id": "tkt8d",
+      "name": "TKT 8 Days",
+      "type": "lob",
+      "color": "#411514"
+    },
     {
       "id": "msvm85fr",
       "name": "New LC",
@@ -1612,6 +1708,12 @@
     ]
   },
   "gameLinks": {
+    "quality issues::ctab-tkt8d::game": "https://talabat.genially.com/6af1a097342e9a0d295e3e19",
+    "wrong order/rider mixed orders::ctab-tkt8d::game": "https://talabat.genially.com/6af1a0c177b8916a55ddbaeb",
+    "fraud::ctab-tkt8d::game": "https://talabat.genially.com/6af08577ee442bae1b2835cb",
+    "cancellation policy::ctab-tkt8d::game": "https://talabat.genially.com/6aec632c77163d4d1f3b09ef",
+    "compensation game::ctab-tkt8d::game": "https://talabat.genially.com/6af0556b9826fbfc450bec36",
+    "contact driver::ctab-tkt8d::game": "https://talabat.genially.com/6aec48fe567e9e097d7c8e3b",
     "mglink::cancelation-reasons-and-contact-drivers::1": "https://talabat.genially.com/6967b2e4a1136909d6771ec4",
     "mglink::cancelation-reasons-and-contact-drivers::2": "https://talabat.genially.com/6963ad27f4e7cd1099827959",
     "mglink::cancelation-reasons-and-contact-drivers::3": "https://talabat.genially.com/6963c41f28bcb333af7777c0",
