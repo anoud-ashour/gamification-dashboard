@@ -2803,7 +2803,7 @@ async function _refreshLiveData(assignReady){
  if(liveData&&liveData.length){DATA=liveData;updated=true;}
  if(liveProg&&liveProg.length){PROG=liveProg;updated=true;}
  stripOldUniversal();
- if(liveTabs)SHEET_TABS=liveTabs;
+ if(liveTabs){SHEET_TABS=liveTabs;updated=true;}
  if(updated){
   buildOwners();
   parseFallback(FALLBACK_CSV).forEach(function(r){var k=nrm(r.article);if(k&&r.member&&!OWNER[k])OWNER[k]=r.member;});
