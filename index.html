@@ -543,7 +543,9 @@ function buildRows(){
     ar:r[s.ar],en:r[s.en],do_ar:r[s.do_ar],do_en:r[s.do_en]});
   });
  });
- PROG.filter(function(r){return r._tab&&r._tab.toLowerCase().replace(/\s/g,'').indexOf('univers')>-1&&r.article&&r.article!=='—';}).forEach(function(r){
+ // Old Universal articles from the Google Sheet are hidden; Universal now lists only the games added via ASSIGNMENTS.extra (lob 'uni').
+ var UNI_HIDE_SHEET_ARTICLES=true;
+ PROG.filter(function(r){return !UNI_HIDE_SHEET_ARTICLES&&r._tab&&r._tab.toLowerCase().replace(/\s/g,'').indexOf('univers')>-1&&r.article&&r.article!=='—';}).forEach(function(r){
   var uAr=isStatusValue(r.vip_ar)?(statusOf(r.vip_ar)==='Done'?1:0):0;
   var uEn=isStatusValue(r.vip_en)?(statusOf(r.vip_en)==='Done'?1:0):0;
   ROWS.push({article:r.article,journey:'Universal',member:r.member||ownerOf(r.article),
