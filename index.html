@@ -274,6 +274,14 @@ const SOPS=[
 ];
 const sopById=id=>SOPS.find(s=>s.id===id);
 let DATA=[],ROWS=[],charts={},activeTab='overview',membersBuilt=false,MEM_STATS={};
+// The old Universal articles (Google Sheet / tracker) are removed everywhere; Universal now lists only the games added via ASSIGNMENTS.extra (lob 'uni').
+const UNI_HIDE_OLD=true;
+function _isUniTabName(n){return String(n||'').toLowerCase().replace(/\s/g,'').indexOf('univers')>-1;}
+function stripOldUniversal(){
+ if(!UNI_HIDE_OLD)return;
+ DATA=(DATA||[]).filter(function(r){return r.journey!=='Universal';});
+ PROG=(PROG||[]).filter(function(r){return r._extraId||!(r._tab&&_isUniTabName(r._tab));});
+}
 const OR='#FF5900',GR='#16a34a',AM='#f59e0b',GY='#cbd5e1',PU='#8318d8',BR='#411514',MN='#CFFF00';
 const MEMCOLS={'Amal':OR,'Anoud':PU,'Dalia':'var(--mem-dalia)'};
 var MG_LINKS_DEFAULT={
@@ -543,9 +551,7 @@ function buildRows(){
     ar:r[s.ar],en:r[s.en],do_ar:r[s.do_ar],do_en:r[s.do_en]});
   });
  });
- // Old Universal articles from the Google Sheet are hidden; Universal now lists only the games added via ASSIGNMENTS.extra (lob 'uni').
- var UNI_HIDE_SHEET_ARTICLES=true;
- PROG.filter(function(r){return !UNI_HIDE_SHEET_ARTICLES&&r._tab&&r._tab.toLowerCase().replace(/\s/g,'').indexOf('univers')>-1&&r.article&&r.article!=='—';}).forEach(function(r){
+ PROG.filter(function(r){return !UNI_HIDE_OLD&&r._tab&&r._tab.toLowerCase().replace(/\s/g,'').indexOf('univers')>-1&&r.article&&r.article!=='—';}).forEach(function(r){
   var uAr=isStatusValue(r.vip_ar)?(statusOf(r.vip_ar)==='Done'?1:0):0;
   var uEn=isStatusValue(r.vip_en)?(statusOf(r.vip_en)==='Done'?1:0):0;
   ROWS.push({article:r.article,journey:'Universal',member:r.member||ownerOf(r.article),
@@ -1743,9 +1749,9 @@ function buildUniHtml(tabName,safeId){
    +'<td style="padding:10px 14px;font-size:13px;color:var(--muted)">'+(r.journey||'Universal')+'</td>'
    +'<td style="padding:10px 14px"><span class="mem clk" onclick="filterByMember(\''+mm+'\')" style="background:'+(MEMCOLS[r.member]||'#e7ddcf')+';color:'+(MEMCOLS[r.member]?'#fff':'#7c6f63')+';cursor:pointer">'+(r.member||'—')+'</span></td>'
    +'<td style="text-align:center;padding:10px 6px">'+cell(r.ar)+'</td>'
-   +'<td style="text-align:center;padding:10px 6px">'+cell(r.en)+'</td>'
+   +'<td style="text-align:center;padding:10px 6px">'+(r._arOnly?'<span style="color:#cbd5e1;font-size:14px" title="Arabic only">—</span>':cell(r.en))+'</td>'
    +'<td style="text-align:center;padding:10px 14px"><span style="font-weight:700;color:'+pCol+'">'+sp+'%</span></td>'
-   +glCellForLob(gkey,'ar','uni')+glCellForLob(gkey,'en','uni')
+   +glCellForLob(gkey,'ar','uni')+(r._arOnly?'<td></td>':glCellForLob(gkey,'en','uni'))
    +(managerMode?'<td style="text-align:center"><button onclick="openAssignEdit(\''+ek3+'\',\'uni\')" style="padding:3px 8px;border-radius:6px;border:1px solid #8318d8;background:none;color:#8318d8;font-size:11px;cursor:pointer">✏️</button>'+(r._extraId?'<br><input type="checkbox" class="lobextra-cb" data-extra-id="'+r._extraId+'" style="margin-right:3px"><span onclick="deleteExtraArticle(\''+r._extraId+'\')" style="font-size:9px;color:#dc2626;cursor:pointer;display:block;margin-top:2px">✕ remove</span>':'')+'</td>':memberMode?'<td style="text-align:center"><button onclick="openMemberEdit(\''+ek3+'\',\'uni\')" style="padding:3px 8px;border-radius:6px;border:1px solid #0891b2;background:none;color:#0891b2;font-size:11px;cursor:pointer">📝</button></td>':'')
    +'</tr>';
  });
@@ -2741,6 +2747,7 @@ function _parseTabs(json){
   if(tab.rows&&tab.rows.length){
    var csv=tab.rows.map(rowToCsv).join('\n');
    var tabProg=parseProgressCsv(csv);
+   if(UNI_HIDE_OLD&&_isUniTabName(tab.name))tabProg=[];
    var tn=tab.name.trim().toLowerCase().replace(/\s/g,'');
    var sopOvr=null;
    if(tn.indexOf('univers')>-1)sopOvr={label:'Universal',color:'#10b981'};
@@ -2757,7 +2764,8 @@ async function load(){
  var _ap=document.getElementById('app');
  var _errs=[];
  try{DATA=parseFallback(FALLBACK_CSV);}catch(e){DATA=[];_errs.push('parseFallback:'+e.message);}
- try{PROG=FALLBACK_PROG;buildOwners();}catch(e){PROG=[];_errs.push('buildOwners:'+e.message);}
+ try{PROG=FALLBACK_PROG;stripOldUniversal();buildOwners();}catch(e){PROG=[];_errs.push('buildOwners:'+e.message);}
+ try{stripOldUniversal();}catch(e){}
  try{parseFallback(FALLBACK_CSV).forEach(function(r){var k=nrm(r.article);if(k&&r.member&&!OWNER[k])OWNER[k]=r.member;});}catch(e){_errs.push('OWNER:'+e.message);}
  if(_st){_st.style.display='none';}
  if(_ap){_ap.style.display='block';_ap.classList.remove('hide');}
@@ -2795,6 +2803,7 @@ async function _refreshLiveData(assignReady){
  var updated=false;
  if(liveData&&liveData.length){DATA=liveData;updated=true;}
  if(liveProg&&liveProg.length){PROG=liveProg;updated=true;}
+ stripOldUniversal();
  if(liveTabs)SHEET_TABS=liveTabs;
  if(updated){
   buildOwners();
@@ -2926,7 +2935,7 @@ function applyAssignments(){
  var _ctab=(!sop&&e.lob.indexOf('ctab-')===0)?(ASSIGNMENTS.customTabs||[]).find(function(t){return t.id===e.lob.slice(5);}):null;
  var sd=sop||(_ctab?{name:_ctab.name,cls:'',id:e.lob}:{name:e.lob,cls:'',id:e.lob});
  var exists=ROWS.some(function(r){return r._extraId===e.id;});
- if(!exists)ROWS.push({sopId:e.lob,sopName:sd.name,cls:sd.cls||'',article:e.article,member:e.member||'',journey:e.journey||'General',ar:e.ar||0,en:e.en||0,_deadline:e.deadline||'',_priority:e.priority||'',_notes:e.notes||'',_extra:true,_extraId:e.id});
+ if(!exists)ROWS.push({sopId:e.lob,sopName:sd.name,cls:sd.cls||'',article:e.article,member:e.member||'',journey:e.journey||'General',ar:e.ar||0,en:e.en||0,_deadline:e.deadline||'',_priority:e.priority||'',_notes:e.notes||'',_arOnly:!!e.arOnly,_extra:true,_extraId:e.id});
  // Inject into PROG so this article appears in the Progress tab
  var st=e.status||'Not Started';
  var pe={article:e.article,member:e.member||'Unassigned',leave_status:'',
